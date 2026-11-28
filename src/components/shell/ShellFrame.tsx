@@ -38,6 +38,23 @@ export default function ShellFrame({
     setPending(path === pathname ? null : path);
   };
 
+  // Any link inside the app answers at once the same way, not just the rail: cards, buttons styled as links, the
+  // footer. Captured before the link's own handler, and only for plain left clicks that stay in this tab and site.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>("a[href]") : null;
+      if (!link || (link.target && link.target !== "_self") || link.hasAttribute("download")) return;
+      const url = new URL(link.href, window.location.href);
+      if (url.origin !== window.location.origin) return;
+      // Pages that render without the frame, and server routes, have no skeleton here.
+      if (url.pathname === "/new" || url.pathname === "/construction" || url.pathname.startsWith("/api/")) return;
+      setPending(url.pathname === pathname ? null : url.pathname);
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, [pathname]);
+
   // These render bare: the construction gate, and the full-screen "review a document" page.
   if (pathname === "/construction" || pathname === "/new") return <>{children}</>;
 
