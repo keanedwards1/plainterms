@@ -9,7 +9,6 @@ export const TOOLS = [
   { key: "write", name: "Write a letter", href: "/tools/write-a-letter" },
   { key: "template", name: "Templates", href: "/templates" },
   { key: "dates", name: "Deadlines", href: "/deadlines" },
-  { key: "check", name: "Check a contractor", href: "/tools/check-a-contractor" },
 ] as const;
 
 export function ToolIcon({ name, className = "" }: { name: string; className?: string }) {
@@ -19,7 +18,7 @@ export function ToolIcon({ name, className = "" }: { name: string; className?: s
 
 export default function ToolRow() {
   return (
-    <nav aria-label="Tools" className="grid grid-cols-4 gap-x-2 gap-y-4 lg:grid-cols-8">
+    <nav aria-label="Tools" className="grid grid-cols-4 gap-x-2 gap-y-4 lg:grid-cols-7">
       {TOOLS.map((tool) => (
         <Link key={tool.key} href={tool.href} className="pt-tool">
           <ToolIcon name={tool.key} />

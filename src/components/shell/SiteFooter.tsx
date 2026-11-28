@@ -10,7 +10,6 @@ const COLUMNS = [
       { href: "/tools/explain-a-letter", label: "Explain a letter" },
       { href: "/tools/compare-versions", label: "Compare versions" },
       { href: "/tools/write-a-letter", label: "Write a letter" },
-      { href: "/tools/check-a-contractor", label: "Check a contractor" },
       { href: "/emails", label: "Emails" },
     ],
   },

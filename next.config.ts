@@ -55,6 +55,10 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: process.cwd(),
   },
+  async redirects() {
+    // Check a contractor was retired; send old links to the tools list.
+    return [{ source: "/tools/check-a-contractor", destination: "/tools", permanent: true }];
+  },
   async headers() {
     return [
       {

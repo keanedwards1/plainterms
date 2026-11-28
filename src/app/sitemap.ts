@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
     },
-    ...["/tools", "/tools/write-a-letter", "/tools/explain-a-letter", "/tools/compare-versions", "/tools/ask", "/tools/check-a-contractor", "/templates"].map((path) => ({
+    ...["/tools", "/tools/write-a-letter", "/tools/explain-a-letter", "/tools/compare-versions", "/tools/ask", "/templates"].map((path) => ({
       url: `${SITE_URL}${path}`,
       changeFrequency: "monthly" as const,
       priority: 0.6,
