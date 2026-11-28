@@ -5,7 +5,7 @@ import { SoonChip } from "@/components/tools/ToolHeader";
 
 export const metadata: Metadata = {
   title: "Tools",
-  description: "Review a contract, write a letter, fill in a template and more.",
+  description: "Review a contract, write a letter, fill in a template, check a contractor and more.",
 };
 
 const TOOLS = [
@@ -16,7 +16,7 @@ const TOOLS = [
   { icon: "ask", name: "Ask a question", line: "Answers about your document that point to the clause.", href: "/tools/ask", ready: false },
   { icon: "template", name: "Templates", line: "Change orders, invoices, NDAs, roommate agreements and more, ready to fill in and sign.", href: "/templates", ready: true },
   { icon: "dates", name: "Deadlines", line: "Every date in your documents on one calendar.", href: "/deadlines", ready: false },
-  { icon: "check", name: "Check a contractor", line: "License, insurance and deposit checks before you pay.", href: "/tools/check-a-contractor", ready: false },
+  { icon: "check", name: "Check a contractor", line: "A step-by-step checklist before you hire: license, insurance, deposit and contract.", href: "/tools/check-a-contractor", ready: true },
 ];
 
 export default function ToolsPage() {
