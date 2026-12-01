@@ -72,7 +72,7 @@ async function main() {
   const homePage = await request("/");
   assert(homePage.ok, `GET / failed (${homePage.status})`);
   const homeHtml = await homePage.text();
-  assert(homeHtml.includes("Drop your contract here"), "Home page is missing the upload workspace.");
+  assert(homeHtml.includes("Drop a contract or lease here"), "Home page is missing the upload workspace.");
 
   logStep("2) POST /api/upload-url");
   const timestamp = Date.now();
