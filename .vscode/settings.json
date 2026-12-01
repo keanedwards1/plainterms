@@ -21,5 +21,6 @@
     "https://raw.githubusercontent.com/aws/serverless-application-model/main/samtranslator/schema/schema.json": [
       "services/api/plainterms-api/template.yaml"
     ]
-  }
+  },
+  "liveServer.settings.port": 5501
 }
